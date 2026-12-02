@@ -9,6 +9,7 @@ export const FranceIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/fr.png")}
@@ -22,6 +23,7 @@ export const CambodiaIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/kh.png")}
@@ -35,6 +37,7 @@ export const UnitedKingdomIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/gb.png")}
@@ -48,6 +51,7 @@ export const UnitedStatesOfAmericaIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/us.png")}
@@ -61,6 +65,7 @@ export const GermanyIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/de.png")}
@@ -74,6 +79,7 @@ export const SwitzerlandIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/ch.png")}
@@ -87,6 +93,7 @@ export const AustriaIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/at.png")}
@@ -100,6 +107,7 @@ export const LiechtensteinIcon = ({ width, height }: Props) => {
   return (
     <>
       <Image
+        alt=""
         height={height}
         radius="sm"
         src={encodeURI("https://flagcdn.com/24x18/li.png")}
@@ -107,4 +115,31 @@ export const LiechtensteinIcon = ({ width, height }: Props) => {
       />
     </>
   );
+};
+
+const countryFlags = {
+  austria: AustriaIcon,
+  cambodia: CambodiaIcon,
+  france: FranceIcon,
+  germany: GermanyIcon,
+  liechtenstein: LiechtensteinIcon,
+  switzerland: SwitzerlandIcon,
+  united_kingdom: UnitedKingdomIcon,
+  united_states_of_america: UnitedStatesOfAmericaIcon,
+};
+
+export type Country = keyof typeof countryFlags;
+
+export const CountryFlag = ({
+  country,
+  width = 24,
+  height = 18,
+}: {
+  country: Country;
+  width?: number;
+  height?: number;
+}) => {
+  const Flag = countryFlags[country];
+
+  return <Flag height={height} width={width} />;
 };

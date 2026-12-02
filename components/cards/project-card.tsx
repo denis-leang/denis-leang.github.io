@@ -1,7 +1,7 @@
 import { Card, CardBody } from "@heroui/card";
 import { Divider } from "@heroui/divider";
+import { Chip } from "@heroui/chip";
 import { Image } from "@heroui/image";
-import { Textarea } from "@heroui/input";
 
 import { GithubIcon } from "../icons/general-icons";
 import { WebsiteIcon } from "../icons/general-icons";
@@ -40,22 +40,15 @@ export const ProjectCard = ({
               </p>
             </div>
             <Divider className="bg-primary-500" />
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {technologies.map((tech, index) => (
-                <div
-                  key={index}
-                  className="flex justify-center items-center w-full"
+            <div className="flex flex-wrap justify-center gap-2">
+              {technologies.map((tech) => (
+                <Chip
+                  key={tech}
+                  className="bg-primary-400 text-foreground font-bold"
+                  size="lg"
                 >
-                  <Textarea
-                    isDisabled
-                    classNames={{
-                      input: "text-center font-bold text-m text-primary-200",
-                      inputWrapper: "bg-primary-400",
-                    }}
-                    defaultValue={tech}
-                    maxRows={1}
-                  />
-                </div>
+                  {tech}
+                </Chip>
               ))}
             </div>
             <Image

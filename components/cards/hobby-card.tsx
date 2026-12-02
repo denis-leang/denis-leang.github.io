@@ -19,7 +19,7 @@ export const HobbyCard = ({ title, cardBody, modalBody }: Props) => {
           <Spacer y={2} />
         </CardHeader>
         <Divider className="bg-primary-500" />
-        <CardBody className="overflow-visible w-[400px] h-[350px]">
+        <CardBody className="overflow-visible w-full lg:w-[400px] lg:h-[350px]">
           {cardBody}
         </CardBody>
         <HobbyModal modalBody={modalBody} />

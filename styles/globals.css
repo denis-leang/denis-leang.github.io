@@ -4,12 +4,14 @@
 
 @font-face {
     font-family: "Roboto";
-    src: url("/fonts/roboto.ttf");
+    src: url("/fonts/roboto.woff2") format("woff2");
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Lora";
-    src: url("/fonts/lora.ttf");
+    src: url("/fonts/lora.woff2") format("woff2");
+    font-display: swap;
 }
 
 .name-highlight {
@@ -57,26 +59,16 @@
     font-size: 50px;
 }
 
-.slider-container {
-    scroll-snap-type: y mandatory;
-    overflow-y: scroll;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.slider-container::-webkit-scrollbar {
-    display: none;
-}
-
-.slide {
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-}
-
 .swiper-button-next,
 .swiper-button-prev {
     color: #828B90 !important;
+}
+
+@media (max-width: 767px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
+    }
 }
 
 .swiper-button-next:hover,
@@ -90,4 +82,11 @@
 
 .swiper-pagination-bullet {
     background-color: #AFCDF5 !important;
+}
+
+.education-timeline .timeline-card-content,
+.education-timeline .card-description {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
 }

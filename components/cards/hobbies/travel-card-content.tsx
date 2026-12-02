@@ -32,16 +32,19 @@ export const TravelCardContent = {
       <div className="flex flex-wrap gap-6 justify-evenly lg:flex-row flex-col">
         <TravelImageCard
           alt="Thun"
+          country="switzerland"
           src="/images/hobbies_images/travel_images/thun.jpg"
           title="Thun, Switzerland"
         />
         <TravelImageCard
           alt="Yvoire"
+          country="france"
           src="/images/hobbies_images/travel_images/yvoire.jpg"
           title="Yvoire, France"
         />
         <TravelImageCard
           alt="Annecy"
+          country="france"
           src="/images/hobbies_images/travel_images/annecy.jpg"
           title="Annecy, France"
         />

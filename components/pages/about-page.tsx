@@ -19,10 +19,13 @@ import { timelineContent, timelineItems } from "@/config/items/timeline-items";
 export default function AboutPageComponent() {
   return (
     <>
-      <div className="container mx-auto max-w-7xl pt-16 flex-grow">
-        <div className="h-[1400px] pt-12 mb-6">
+      <div className="container mx-auto max-w-7xl px-4 pt-16 flex-grow">
+        <div className="pt-12 mb-6">
           <Swiper
-            className="w-full h-full"
+            autoHeight
+            observeParents
+            observer
+            className="w-full"
             direction={"horizontal"}
             loop={true}
             modules={[Pagination, Navigation]}
@@ -61,6 +64,7 @@ export default function AboutPageComponent() {
                     <Spacer y={6} />
                     <ExperienceCard
                       company={experience.company}
+                      country={experience.country}
                       date={experience.date}
                       image={experience.image}
                       location={experience.location}

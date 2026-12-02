@@ -1,3 +1,5 @@
+import { Country } from "@/components/icons/countries-icons";
+
 export const timelineItems = [
   {
     title: "Sep 2023 - Dec 2024",
@@ -17,23 +19,32 @@ export const timelineItems = [
   },
 ];
 
-export const timelineContent = [
+export const timelineContent: {
+  alt: string;
+  src: string;
+  url: string;
+  location: string;
+  country: Country;
+}[] = [
   {
     alt: "Columbia University",
     src: "/images/timeline_images/columbia_university.jpg",
     url: "https://datascience.columbia.edu/",
     location: "New York City, NY, USA",
+    country: "united_states_of_america",
   },
   {
     alt: "Telecom Saint-Etienne",
     src: "/images/timeline_images/telecom_saint_etienne.jpeg",
     url: "https://www.telecom-st-etienne.fr/en/",
     location: "Saint-Étienne, France",
+    country: "france",
   },
   {
     alt: "Lycee du Parc",
     src: "/images/timeline_images/lycee_du_parc.jpg",
     url: "https://lyceeduparc.fr/ldp/rubrique1.html",
     location: "Lyon, France",
+    country: "france",
   },
 ];

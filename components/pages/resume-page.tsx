@@ -1,24 +1,20 @@
-import { Card } from "@heroui/card";
+"use client";
+
+import dynamic from "next/dynamic";
 import { Spacer } from "@heroui/spacer";
-import Image from "next/image";
 
 import { DownloadButton } from "@/components/buttons/download-button";
+
+const PdfViewer = dynamic(() => import("@/components/resume/pdf-viewer"), {
+  ssr: false,
+});
 
 export default function ResumePageComponent() {
   return (
     <>
-      <div className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
+      <div className="container mx-auto max-w-7xl pt-16 px-4 flex-grow">
         <div className="flex flex-col items-center">
-          <Card radius="none">
-            <Image
-              priority
-              alt="Resume"
-              className="object-cover"
-              height={700}
-              src="resume/resume.png"
-              width={700}
-            />
-          </Card>
+          <PdfViewer file="/resume/resume.pdf" />
           <Spacer y={5} />
           <DownloadButton
             download="Denis_Leang_Resume.pdf"

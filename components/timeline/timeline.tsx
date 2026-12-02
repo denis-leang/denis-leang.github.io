@@ -7,10 +7,7 @@ import dynamic from "next/dynamic";
 import { Image } from "@heroui/image";
 import { Spacer } from "@heroui/spacer";
 
-import {
-  FranceIcon,
-  UnitedStatesOfAmericaIcon,
-} from "../icons/countries-icons";
+import { Country, CountryFlag } from "../icons/countries-icons";
 
 interface Props {
   timelineContent: {
@@ -18,6 +15,7 @@ interface Props {
     src: string;
     url: string;
     location: string;
+    country: Country;
   }[];
   timelineItems: { title: string; cardTitle: string; cardSubtitle: string }[];
 }
@@ -28,10 +26,8 @@ const Chrono = dynamic(() => import("react-chrono").then((lib) => lib.Chrono), {
 
 export const Timeline = ({ timelineContent, timelineItems }: Props) => {
   return (
-    <>
+    <div className="education-timeline w-full">
       <Chrono
-        activeItemIndex={3}
-        cardHeight={380}
         disableClickOnCircle={true}
         disableToolbar={true}
         items={timelineItems}
@@ -47,35 +43,26 @@ export const Timeline = ({ timelineContent, timelineItems }: Props) => {
         }}
         timelinePointDimension={12}
         timelinePointShape="diamond"
+        useReadMore={false}
       >
-        {timelineContent.map((content, index) => (
-          <React.Fragment key={index}>
-            <Image
-              isZoomed
-              alt={content.alt}
-              className={`object-cover w-[400px] ${index === 2 ? "h-[200px]" : "h-[230px]"} cursor-pointer`}
-              src={content.src}
-              onClick={() => window.open(content.url, "_blank")}
-            />
+        {timelineContent.map((content) => (
+          <React.Fragment key={content.url}>
+            <a href={content.url} rel="noopener noreferrer" target="_blank">
+              <Image
+                isZoomed
+                alt={content.alt}
+                className="object-cover w-full max-w-[400px] h-[200px] sm:h-[230px]"
+                src={content.src}
+              />
+            </a>
             <Spacer y={2} />
-            <div className="flex flex-row items-center text-primary-500">
-              {content.location?.split(", ").pop()?.trim() === "USA" ? (
-                <>
-                  <UnitedStatesOfAmericaIcon height={18} width={24} />
-                  <Spacer x={2} />
-                  <span className="text-[#131C29]">{content.location}</span>
-                </>
-              ) : (
-                <>
-                  <FranceIcon height={18} width={24} />
-                  <Spacer x={2} />
-                  <span className="text-[#131C29]">{content.location}</span>
-                </>
-              )}
+            <div className="flex flex-row items-center gap-2">
+              <CountryFlag country={content.country} />
+              <span className="text-[#131C29]">{content.location}</span>
             </div>
           </React.Fragment>
         ))}
       </Chrono>
-    </>
+    </div>
   );
 };

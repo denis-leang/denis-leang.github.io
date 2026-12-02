@@ -24,16 +24,16 @@ export const MusicCardContent = {
   modalBody: (
     <>
       <p className="text-md font-bold">My current favorite songs:</p>
-      <div className="flex flex-row gap-4 justify-between">
+      <div className="flex flex-col md:flex-row gap-4 justify-between">
         <iframe
-          className="w-1/2"
-          height={400}
+          allowFullScreen
+          className="w-full md:w-1/2 aspect-video"
           src="https://www.youtube.com/embed/X7hMrLuWgBk"
           title="colouring"
         />
         <iframe
-          className="w-1/2"
-          height={400}
+          allowFullScreen
+          className="w-full md:w-1/2 aspect-video"
           src="https://www.youtube.com/embed/pCsyyQoyEDU"
           title="last_drop"
         />

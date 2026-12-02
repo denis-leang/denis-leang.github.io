@@ -30,6 +30,7 @@ export const GamesCardContent = {
       <div className="flex flex-col gap-4">
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/dota2.png"}
@@ -46,6 +47,7 @@ export const GamesCardContent = {
         </div>
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/lol.png"}
@@ -54,7 +56,7 @@ export const GamesCardContent = {
           <Spacer x={2} />
           <Link
             className="text-primary-200"
-            href="https://www.dota2.com/home"
+            href="https://www.leagueoflegends.com/"
             underline="focus"
           >
             League of Legends
@@ -62,6 +64,7 @@ export const GamesCardContent = {
         </div>
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/warcraft3.png"}
@@ -78,6 +81,7 @@ export const GamesCardContent = {
         </div>
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/dark_souls.png"}
@@ -94,6 +98,7 @@ export const GamesCardContent = {
         </div>
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/metro.png"}
@@ -110,6 +115,7 @@ export const GamesCardContent = {
         </div>
         <div className="flex flex-row">
           <Image
+            alt=""
             height={36}
             radius="sm"
             src={"/images/hobbies_images/games_images/witcher.png"}
@@ -132,6 +138,7 @@ export const GamesCardContent = {
       </p>
       <div className="flex flex-row">
         <Image
+          alt="Dota 2 rank"
           height={128}
           radius="sm"
           src={"/images/hobbies_images/games_images/dota2_rank.jpg"}

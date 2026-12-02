@@ -1,4 +1,14 @@
-export const experiences = [
+import { Country } from "@/components/icons/countries-icons";
+
+export const experiences: {
+  title: string;
+  company: { name: string; src: string };
+  date: string;
+  location: string;
+  country: Country;
+  technologies: string[];
+  image: { src: string; alt: string };
+}[] = [
   {
     title: "Graduate Research Assistant",
     company: {
@@ -7,6 +17,7 @@ export const experiences = [
     },
     date: "Mar 2025 - Now",
     location: "New York, NY, USA",
+    country: "united_states_of_america",
     technologies: [
       "Python"
     ],
@@ -23,6 +34,7 @@ export const experiences = [
     },
     date: "Jun 2024 - Aug 2024",
     location: "Boston, MA, USA",
+    country: "united_states_of_america",
     technologies: [
       "Python",
       "TypeScript & React.js",
@@ -42,6 +54,7 @@ export const experiences = [
     },
     date: "Feb 2023 - Aug 2023",
     location: "Villaz-Saint-Pierre, FR, CHE",
+    country: "switzerland",
     technologies: ["Java & Android", "TypeScript & Vue.js", "Microsoft Azure"],
     image: {
       src: "/images/experiences_images/bionomous.jpg",
